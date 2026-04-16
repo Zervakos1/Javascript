@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 3 - Name List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    input, button {
+      padding: 8px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    .name-list {
+      margin-top: 20px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Name Organizer</h2>
+  <p>Type a name and click Add:</p>
+
+  <input type="text" class="name-input" />
+  <button class="add-btn">Add</button>
+
+  <div class="name-list"></div>
+
+  <script>
+    const nameInput = document.querySelector(".name-input");
+    const addBtn = document.querySelector(".add-btn");
+    const nameList = document.querySelector(".name-list");
+
+    let names = [];
+
+    addBtn.addEventListener("click", function () {
+      const name = nameInput.value.trim();
+
+      if (name === "") return;
+
+      names.push(name);
+      names.sort(function (a, b) {
+        return a.localeCompare(b);
+      });
+
+      nameList.innerHTML =
+        "<strong>Names in ascending order:</strong><br>" + names.join("<br>");
+
+      nameInput.value = "";
+      nameInput.focus();
+    });
+  </script>
+</body>
+</html>

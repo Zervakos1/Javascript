@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 2 - Color Palette</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .left-section {
+      flex: 2;
+    }
+
+    .right-section {
+      flex: 1;
+      border-left: 2px solid #ccc;
+      padding-left: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    td {
+      width: 80px;
+      height: 70px;
+      cursor: pointer;
+      border: 2px solid #333;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .hello-text {
+      font-size: 32px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Choose a Color</h2>
+
+  <div class="container">
+    <div class="left-section">
+      <table>
+        <tr>
+          <td data-color="red" style="background-color: red;">Red</td>
+          <td data-color="blue" style="background-color: blue;">Blue</td>
+          <td data-color="green" style="background-color: green;">Green</td>
+        </tr>
+        <tr>
+          <td data-color="orange" style="background-color: orange;">Orange</td>
+          <td data-color="purple" style="background-color: purple;">Purple</td>
+          <td data-color="magenta" style="background-color: magenta;">Magenta</td>
+        </tr>
+      </table>
+
+      <div class="hello-text">Hello world!</div>
+    </div>
+
+    <div class="right-section">
+      <h3>Color History</h3>
+      <ul class="history-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    const helloText = document.querySelector(".hello-text");
+    const historyList = document.querySelector(".history-list");
+    const colorCells = document.querySelectorAll("td");
+
+    colorCells.forEach(function (cell) {
+      cell.addEventListener("click", function () {
+        const color = cell.dataset.color;
+
+        helloText.style.color = color;
+
+        const li = document.createElement("li");
+        li.textContent = color;
+        historyList.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

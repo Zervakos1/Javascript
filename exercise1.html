@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 1 - Prime Numbers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    input, button {
+      padding: 8px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      min-height: 40px;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Prime Numbers Finder</h2>
+  <p>Enter an integer number:</p>
+
+  <input type="number" class="number-input" />
+  <button class="show-btn">Show Primes</button>
+
+  <div class="result"></div>
+
+  <script>
+    const numberInput = document.querySelector(".number-input");
+    const showBtn = document.querySelector(".show-btn");
+    const result = document.querySelector(".result");
+
+    function isPrime(num) {
+      if (num < 2) return false;
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) return false;
+      }
+      return true;
+    }
+
+    showBtn.addEventListener("click", function () {
+      const n = parseInt(numberInput.value);
+
+      if (isNaN(n)) {
+        result.innerHTML = "Please enter a valid integer.";
+        return;
+      }
+
+      let primes = [];
+
+      for (let i = 2; i <= n; i++) {
+        if (isPrime(i)) {
+          primes.push(i);
+        }
+      }
+
+      result.innerHTML = primes.length > 0
+        ? "<strong>Prime numbers:</strong> " + primes.join(", ")
+        : "No prime numbers found.";
+    });
+  </script>
+</body>
+</html>
